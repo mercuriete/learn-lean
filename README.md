@@ -6,6 +6,7 @@ Learning Lean 4 by proving facts about the natural numbers.
 
 - `LearnLean.lean`: library root; imports every proof file.
 - `LearnLean/Naturals/Zero.lean`: 0 is a natural number.
+- `LearnLean/Naturals/Basic.lean`: our own natural numbers `MyNat`: 0 is a natural, and if `n` is, so is `succ n`.
 
 ## Build
 
