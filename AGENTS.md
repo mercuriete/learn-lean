@@ -21,6 +21,8 @@ lake build --wfail
 CI (`.github/workflows/lean.yml`) runs the same command on every pull request and on pushes to `main`.
 A change is done only when this passes.
 
+In Claude Code cloud sessions, `.claude/hooks/session-start.sh` installs elan and the toolchain from `lean-toolchain` at session start, so `lake` is ready.
+
 ## Branches
 
 Never commit directly to `main`. Branch from the latest `main` and name the branch:
