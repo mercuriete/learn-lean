@@ -41,6 +41,9 @@ theorem add_zero (a : MyNat) : add a 0 = a := by
 /-- One step, written with `succ`: `add a (succ n) = add (succ a) n`. -/
 theorem add_succ (a n : MyNat) : add a (succ n) = add (succ a) n := by
   conv => lhs; unfold add
+  -- The goal is now `add (succ a) (pred (succ n)) = add (succ a) n`,
+  -- and `pred (succ n)` is `n` by definition.
+  rfl
 
 /-- When `b ≠ 0`, move one from `b` to `a`. -/
 theorem add_step (a : MyNat) {b : MyNat} (h : b ≠ 0) :
