@@ -1,4 +1,4 @@
-name = "learn-lean"
+name = "learn_lean"
 defaultTargets = ["LearnLean"]
 
 [[lean_lib]]

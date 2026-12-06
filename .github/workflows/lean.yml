@@ -11,7 +11,7 @@ jobs:
     name: Check proofs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Installs elan and the toolchain from `lean-toolchain`, then runs `lake build`.
       # `--wfail` turns warnings into errors, so a proof left as `sorry` fails CI.
