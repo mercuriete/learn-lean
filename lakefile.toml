@@ -1,0 +1,5 @@
+name = "learn_lean"
+defaultTargets = ["LearnLean"]
+
+[[lean_lib]]
+name = "LearnLean"
