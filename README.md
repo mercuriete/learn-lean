@@ -16,3 +16,5 @@ lake build
 ```
 
 A successful build means every proof checks.
+
+CI (`.github/workflows/lean.yml`) runs `lake build --wfail` on every push to `main` and every pull request, so an incomplete proof (`sorry`) or any other warning fails the check.
