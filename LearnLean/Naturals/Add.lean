@@ -20,20 +20,33 @@ Each step makes `b` smaller, so this always stops.
 namespace LearnLean
 namespace MyNat
 
-/-- Add `a` and `b` by moving one from `b` to `a` until `b` is `0`. -/
-def add (a : MyNat) : MyNat → MyNat
+/-- Add `a` and `b` by moving one from `b` to `a` until `b` is `0`.
+
+Lean cannot see on its own that this stops, so we prove it: at every step
+`b ≠ 0`, and `pred b` is strictly smaller than `b`.
+`@[semireducible]` lets Lean compute `add` when checking `rfl` proofs. -/
+@[semireducible] def add (a b : MyNat) : MyNat :=
+  match h : b with
   | zero => a
-  | b@(succ _) => add (succ a) (pred b)
+  | succ _ => add (succ a) (pred b)
+termination_by b
+decreasing_by
+  subst h
+  simp [pred] <;> omega
 
 /-- When `b` is `0`, we are done. -/
-theorem add_zero (a : MyNat) : add a 0 = a := rfl
+theorem add_zero (a : MyNat) : add a 0 = a := by
+  unfold add
+  rfl
 
 /-- When `b ≠ 0`, move one from `b` to `a`. -/
 theorem add_step (a : MyNat) {b : MyNat} (h : b ≠ 0) :
     add a b = add (succ a) (pred b) := by
   cases b with
   | zero => exact absurd rfl h
-  | succ m => rfl
+  | succ m =>
+    conv => lhs; unfold add
+    rfl
 
 -- Lean computes these by following the definition, step by step.
 example : add 2 3 = 5 := rfl
