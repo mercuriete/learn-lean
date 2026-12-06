@@ -49,7 +49,7 @@ Examples:
 
 ```
 feat(naturals): define MyNat with zero and succ
-fix(naturals): correct statement of three_eq
+fix(naturals): correct statement of succ_8_eq_9
 chore: pin Lean toolchain to v4.36.0
 ci: run lake build with --wfail
 docs: describe repository layout in README
