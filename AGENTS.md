@@ -29,6 +29,7 @@ Never commit directly to `main`. Branch from the latest `main` and name the bran
 - `chore/<short-description>`: maintenance: tooling, CI, docs, dependencies.
 
 Use lowercase words separated by hyphens, e.g. `fix/zero-proof-name`, `chore/pin-toolchain`.
+Describe the change in words only: no random numbers, timestamps, session ids or tool names (`claude/`, `ccr-...`) in branch names.
 
 ## Commits
 
