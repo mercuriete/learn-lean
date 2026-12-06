@@ -1,0 +1,2 @@
+-- Root of the library: import every proof file here so `lake build` checks it.
+import LearnLean.Naturals.Zero
